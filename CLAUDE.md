@@ -18,7 +18,7 @@ The owner talks in Arabic (Saudi dialect); reply in Arabic, keep English terms i
 - Every small title (not a section heading) is gold, same style (`.ev-sub, .dk-t h3, .tg h3`), with no dash.
 - Evidence images in results and tracking: dark overlay + highlight on the key item, NOT clickable.
 - Nothing opens in a lightbox. Presentation decks keep the fanned stack look and are swiped in place (touch, mouse drag, trackpad, arrow keys) with dots under them.
-- Fonts: Amiri (bundled in assets) for the name, h2 and result h3; IBM Plex Sans Arabic / Readex Pro for body.
+- Fonts: Arabic uses Amiri (bundled beside index.html) for the name, h2 and result h3; English uses Cormorant Garamond for the same three (name in italic). IBM Plex Sans Arabic / Readex Pro for body in both.
 - Hero name "طيـف محمـــد": no diacritics, kashida between م and د, echo layers that react to mouse, touch, tilt and scroll.
 - English name "Taif Mohammed" mirrors the Arabic: same white echo layers, in Cormorant Garamond italic (hero and top bar).
 - Role line under the hero name (مسوّقة رقمية / Digital Marketer) starts where the name starts.
