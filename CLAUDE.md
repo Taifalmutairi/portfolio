@@ -20,6 +20,8 @@ The owner talks in Arabic (Saudi dialect); reply in Arabic, keep English terms i
 - Nothing opens in a lightbox. Presentation decks keep the fanned stack look and are swiped in place (touch, mouse drag, trackpad, arrow keys) with dots under them.
 - Fonts: Amiri (bundled in assets) for the name, h2 and result h3; IBM Plex Sans Arabic / Readex Pro for body.
 - Hero name "طيـف محمـــد": no diacritics, kashida between م and د, echo layers that react to mouse, touch, tilt and scroll.
+- English name "Taif Mohammed" mirrors the Arabic: same white echo layers, in Cormorant Garamond italic (hero and top bar).
+- Role line under the hero name (مسوّقة رقمية / Digital Marketer) starts where the name starts.
 
 ## Sections
 Hero → 01 الأدوات → 02 الربط التقني (GTM) → 03 نتائج الحملات → 04 محتويات تفاعلية → 05 العروض التقديمية → Contact (icons only: WhatsApp, LinkedIn, Email; no text, no copy buttons).
