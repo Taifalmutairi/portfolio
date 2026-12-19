@@ -377,6 +377,9 @@ html[lang=en] .hero h1{white-space:nowrap;line-height:1}
 /* English headings mirror the Arabic calligraphic ones */
 html[lang=en] .sec-h h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(54px,9vw,120px);line-height:1.15;letter-spacing:-.01em}
 html[lang=en] .step h3{font-family:"Cormorant Garamond",serif!important;font-weight:500!important;font-size:clamp(26px,8cqi,36px)!important;line-height:1.3!important}
+/* gradient headings: extend the painted area so Arabic descenders (dots, tails) are not clipped */
+.sec-h h2{padding-bottom:.4em;margin-bottom:-.4em;padding-top:.1em;margin-top:-.1em}
+.step .big{padding-bottom:.14em!important;margin-bottom:-.08em}
 </style>
 </head>
 <body>
