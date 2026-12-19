@@ -1,0 +1,27 @@
+# Taif Mohammed — Portfolio
+
+A one-page static site: `index.html` + `assets/`. No build step. Hosted on GitHub Pages.
+The owner talks in Arabic (Saudi dialect); reply in Arabic, keep English terms in English.
+
+## Privacy rules (never break)
+- Never show spend, budget, sales, or any number next to ريال / currency. Use placeholders in HTML, never real values hidden by CSS.
+- No company names in result headings.
+- Blur is baked into images (dates in the Palm deck, the email in the hotel screenshot, "Sensitive Classification – Internal" footers).
+- Don't invent facts or details that the owner didn't give.
+
+## Design rules
+- Palette: dark plum, gold, rose. Calm, not loud.
+- Minimal text, one key info at a time, consistent typography, no empty gaps.
+- Responsive on desktop and mobile with no horizontal scroll, in Arabic and English (EN/عربي toggle via `html[lang][dir]` and `data-l` spans).
+- English terms stay in English (Geo-targeting, Google Ads, Replit...).
+- Numbers are clean, no decimals. Arabic order: %9+, %170+, ×24, %40, 36,000+. English: +9%, +170%, 24×.
+- Every small title (not a section heading) is gold, same style (`.ev-sub, .dk-t h3, .tg h3`), with no dash.
+- Evidence images in results and tracking: dark overlay + highlight on the key item, NOT clickable. Only presentation decks open in the lightbox.
+- Fonts: Amiri (bundled in assets) for the name, h2 and result h3; IBM Plex Sans Arabic / Readex Pro for body.
+- Hero name "طيـف محمـــد": no diacritics, kashida between م and د, echo layers that react to mouse, touch, tilt and scroll.
+
+## Sections
+Hero → 01 الأدوات → 02 الربط التقني (GTM) → 03 نتائج الحملات → 04 محتويات تفاعلية → 05 العروض التقديمية → Contact (icons only: WhatsApp, LinkedIn, Email; no text, no copy buttons).
+
+## Check before pushing
+Test at 1440, 1100, 390 and 360 px widths in both languages; `scrollWidth` must equal the window width.
