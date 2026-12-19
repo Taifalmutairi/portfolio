@@ -1,6 +1,6 @@
 # Taif Mohammed — Portfolio
 
-A one-page static site: `index.html` + `assets/`. No build step. Hosted on GitHub Pages.
+A one-page static site: `index.html` with all images and fonts beside it in the root (no assets folder). No build step. Hosted on GitHub Pages.
 The owner talks in Arabic (Saudi dialect); reply in Arabic, keep English terms in English.
 
 ## Privacy rules (never break)
