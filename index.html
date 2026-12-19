@@ -81,8 +81,8 @@ html[dir=ltr] .ln2{transform-origin:left}.ln2:nth-of-type(2){background:linear-g
 @keyframes pl{from{transform:scaleX(.55)}to{transform:scaleX(1)}}
 .wc h3{font-family:var(--display);font-weight:300;font-size:clamp(22px,2.6vw,32px);line-height:1.25}
 .wc .u{font-family:var(--display);font-size:13.5px;color:var(--mute);direction:ltr;text-align:start}html[dir=rtl] .wc .u{text-align:end}
-.lb{position:fixed;inset:0;background:rgba(8,5,12,.93);display:none;align-items:center;justify-content:center;padding:18px;z-index:60;cursor:zoom-out}
-.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:12px}
+
+
 @media(max-width:900px){.tools{grid-template-columns:1fr 1fr}}
 @media(max-width:820px){
   body{font-size:17px}.story{grid-template-columns:1fr;gap:0}
@@ -189,7 +189,7 @@ html[lang=ar] .tg h3{font-family:var(--cal);font-size:19px;color:var(--ink);opac
 .topname [data-l=en]{font-family:var(--display);font-weight:600;font-size:18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lang{z-index:31}
 .dks{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:34px;padding-bottom:6vh}
-.dk{grid-column:span 2;all:unset;box-sizing:border-box;grid-column:span 2;cursor:zoom-in;border:1px solid var(--line);border-radius:24px;background:var(--card);padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;transition:border-color .4s,transform .4s;position:relative}
+.dk{grid-column:span 2;all:unset;box-sizing:border-box;grid-column:span 2;cursor:default;border:1px solid var(--line);border-radius:24px;background:var(--card);padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;transition:border-color .4s,transform .4s;position:relative}
 .dk:hover,.dk:focus-visible{border-color:var(--gold);transform:translateY(-4px)}
 .stack{position:relative;aspect-ratio:16/10;margin:6px 10px 4px}
 .stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);transition:transform .55s cubic-bezier(.2,.8,.2,1);transform:translate(calc(var(--r)*-10px),calc(var(--r)*-8px)) rotate(calc(var(--r)*-2.2deg)) scale(calc(1 - var(--r)*.04))}
@@ -198,7 +198,7 @@ html[lang=ar] .tg h3{font-family:var(--cal);font-size:19px;color:var(--ink);opac
 html[lang=ar] .dk-t h3{font-family:var(--cal);font-size:26px}
 .dk-t p{color:var(--mute);font-size:14.5px;margin-top:4px}
 .cnt{position:absolute;top:16px;inset-inline-start:18px;font-size:12.5px;color:var(--gold);background:rgba(12,8,16,.7);border:1px solid var(--line);border-radius:999px;padding:2px 10px;z-index:2}
-.lb .nav{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--mute);font-family:var(--display);font-size:13px}
+
 @media(max-width:900px){.dks{grid-template-columns:1fr 1fr}.dk{grid-column:span 1}.dk.d2{grid-column:span 2}}
 @media(max-width:620px){.dks{grid-template-columns:1fr}.dk.d2{grid-column:span 1}}
 .ecard{width:100%;max-width:560px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#1d1426,#120c18);padding:22px 22px 14px;display:flex;flex-direction:column;gap:14px}
@@ -343,6 +343,19 @@ html[lang=en] .role{letter-spacing:.22em;text-transform:uppercase;font-size:clam
   .sdots i.on{width:22px;background:var(--gold)}
 }
 @media(max-width:820px) and (prefers-reduced-motion:reduce){.steps .step{transform:none}}
+/* decks: fanned stack you swipe in place */
+.dk{cursor:default}
+.dk .stack{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.dk .stack:active{cursor:grabbing}
+.dk .stack img{opacity:1;z-index:calc(10 - var(--r));transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s;-webkit-user-drag:none}
+.dk .stack img.hid{opacity:0}
+.dk .stack img.fly{transition:transform .38s ease-in,opacity .38s ease-in;opacity:0}
+.dk .stack img.drag{transition:none}
+.dk .stack:focus-visible img[style*="--r:0"]{outline:2px solid var(--gold);outline-offset:2px}
+.dk .cntb{z-index:20}
+.ddots{display:flex;justify-content:center;gap:7px;margin-top:2px}
+.ddots i{width:6px;height:6px;border-radius:99px;background:var(--line);transition:width .35s,background .35s}
+.ddots i.on{width:18px;background:var(--gold)}
 </style>
 </head>
 <body>
@@ -397,7 +410,7 @@ html[lang=en] .role{letter-spacing:.22em;text-transform:uppercase;font-size:clam
 </section>
 <section id="decks" class="pad">
   <div class="sec-h"><span class="idx">05</span><h2 class="gt"><span data-l="ar">العروض التقديمية</span><span data-l="en">Presentations</span></h2></div>
-  <div class="dks"><button type="button" class="dk d0" data-imgs="pv_palm_2.jpg,pv_palm_4.jpg,pv_palm_7.jpg,pv_palm_9.jpg"><span class="cntb"><b class="num">12</b> <span data-l="ar">شريحة</span><span data-l="en">slides</span></span><div class="stack"><img src="pv_palm_7.jpg" alt="" loading="lazy" style="--r:2"><img src="pv_palm_4.jpg" alt="" loading="lazy" style="--r:1"><img src="pv_palm_2.jpg" alt="" loading="lazy" style="--r:0"></div><div class="dk-t"><h3><span data-l="ar">تقرير أداء حملة عروض</span><span data-l="en">Offers campaign performance report</span></h3><p><span data-l="ar">Google Ads · Meta · اختبار A/B</span><span data-l="en">Google Ads · Meta · A/B test</span></p></div></button><button type="button" class="dk d1" data-imgs="pv_sata_6.jpg,pv_sata_5.jpg,pv_sata_4.jpg"><span class="cntb"><b class="num">7</b> <span data-l="ar">شريحة</span><span data-l="en">slides</span></span><div class="stack"><img src="pv_sata_4.jpg" alt="" loading="lazy" style="--r:2"><img src="pv_sata_5.jpg" alt="" loading="lazy" style="--r:1"><img src="pv_sata_6.jpg" alt="" loading="lazy" style="--r:0"></div><div class="dk-t"><h3><span data-l="ar">تقرير حملات رقمية</span><span data-l="en">Digital campaigns report</span></h3><p><span data-l="ar">3 حملات · Google · TikTok · Snapchat</span><span data-l="en">3 campaigns · Google · TikTok · Snapchat</span></p></div></button><button type="button" class="dk d2" data-imgs="pv_trail_7.jpg,pv_trail_1.jpg,pv_trail_13.jpg,pv_trail_4.jpg,pv_trail_8.jpg"><span class="cntb"><b class="num">14</b> <span data-l="ar">شريحة</span><span data-l="en">slides</span></span><div class="stack"><img src="pv_trail_13.jpg" alt="" loading="lazy" style="--r:2"><img src="pv_trail_1.jpg" alt="" loading="lazy" style="--r:1"><img src="pv_trail_7.jpg" alt="" loading="lazy" style="--r:0"></div><div class="dk-t"><h3><span data-l="ar">تقرير فعالية ميدانية</span><span data-l="en">Field event report</span></h3><p><span data-l="ar">خطة إعلامية · تغطية · أرقام</span><span data-l="en">Media plan · coverage · numbers</span></p></div></button></div>
+  <div class="dks"><div class="dk d0"><span class="cntb"><b class="num">12</b> <span data-l="ar">شريحة</span><span data-l="en">slides</span></span><div class="stack" tabindex="0" aria-roledescription="carousel"><img src="pv_palm_2.jpg" alt="" loading="lazy" draggable="false" style="--r:0"><img src="pv_palm_4.jpg" alt="" loading="lazy" draggable="false" style="--r:1"><img src="pv_palm_7.jpg" alt="" loading="lazy" draggable="false" style="--r:2"><img src="pv_palm_9.jpg" alt="" loading="lazy" draggable="false" style="--r:3"></div><div class="sdots ddots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><div class="dk-t"><h3><span data-l="ar">تقرير أداء حملة عروض</span><span data-l="en">Offers campaign performance report</span></h3><p><span data-l="ar">Google Ads · Meta · اختبار A/B</span><span data-l="en">Google Ads · Meta · A/B test</span></p></div></div><div class="dk d1"><span class="cntb"><b class="num">7</b> <span data-l="ar">شريحة</span><span data-l="en">slides</span></span><div class="stack" tabindex="0" aria-roledescription="carousel"><img src="pv_sata_6.jpg" alt="" loading="lazy" draggable="false" style="--r:0"><img src="pv_sata_5.jpg" alt="" loading="lazy" draggable="false" style="--r:1"><img src="pv_sata_4.jpg" alt="" loading="lazy" draggable="false" style="--r:2"></div><div class="sdots ddots" aria-hidden="true"><i class="on"></i><i></i><i></i></div><div class="dk-t"><h3><span data-l="ar">تقرير حملات رقمية</span><span data-l="en">Digital campaigns report</span></h3><p><span data-l="ar">3 حملات · Google · TikTok · Snapchat</span><span data-l="en">3 campaigns · Google · TikTok · Snapchat</span></p></div></div><div class="dk d2"><span class="cntb"><b class="num">14</b> <span data-l="ar">شريحة</span><span data-l="en">slides</span></span><div class="stack" tabindex="0" aria-roledescription="carousel"><img src="pv_trail_7.jpg" alt="" loading="lazy" draggable="false" style="--r:0"><img src="pv_trail_1.jpg" alt="" loading="lazy" draggable="false" style="--r:1"><img src="pv_trail_13.jpg" alt="" loading="lazy" draggable="false" style="--r:2"><img src="pv_trail_4.jpg" alt="" loading="lazy" draggable="false" style="--r:3"><img src="pv_trail_8.jpg" alt="" loading="lazy" draggable="false" style="--r:3"></div><div class="sdots ddots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="dk-t"><h3><span data-l="ar">تقرير فعالية ميدانية</span><span data-l="en">Field event report</span></h3><p><span data-l="ar">خطة إعلامية · تغطية · أرقام</span><span data-l="en">Media plan · coverage · numbers</span></p></div></div></div>
 </section>
 <section id="contact" class="pad contact">
   <div class="cx">
@@ -407,7 +420,6 @@ html[lang=en] .role{letter-spacing:.22em;text-transform:uppercase;font-size:clam
   </div>
 </section>
 </main>
-<div class="lb" id="lb" role="dialog" aria-label="Image"><img alt="" id="lbImg"></div>
 <script>
 (function(){
   var d=document,html=d.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;html.classList.add('js');
@@ -422,6 +434,19 @@ html[lang=en] .role{letter-spacing:.22em;text-transform:uppercase;font-size:clam
   var st=d.querySelector('[data-story]');
   function setActive(i){st.querySelectorAll('.step').forEach(function(s){var on=+s.dataset.i===i;s.classList.toggle('on',on);if(on){var c=s.querySelector('[data-count]');if(c)count(c);}});
     st.querySelectorAll('.panel').forEach(function(m){m.classList.toggle('on',+m.dataset.i===i)});st.querySelectorAll('.dots i,.sdots i').forEach(function(m){m.classList.toggle('on',+m.dataset.i===i)});}
+  d.querySelectorAll('.dk .stack').forEach(function(st){var im=[].slice.call(st.querySelectorAll('img')),dots=[].slice.call(st.parentNode.querySelectorAll('.ddots i')),n=im.length,cur=0,busy=false;
+    function lay(){im.forEach(function(e,k){var r=(k-cur+n)%n;e.style.setProperty('--r',Math.min(r,2));e.style.zIndex=10-r;e.classList.toggle('hid',r>2)});dots.forEach(function(e,k){e.classList.toggle('on',k===cur)})}
+    function go(dir){if(busy||n<2)return;busy=true;var top=im[cur],rtl=html.dir==='rtl';
+      if(dir>0){top.classList.remove('drag');top.classList.add('fly');top.style.transform='translateX('+(rtl?110:-110)+'%) rotate('+(rtl?8:-8)+'deg)';setTimeout(function(){top.classList.remove('fly');top.style.transform='';cur=(cur+1)%n;lay();busy=false},rm?0:380)}
+      else{top.classList.remove('drag');top.style.transform='';cur=(cur-1+n)%n;lay();busy=false}}
+    lay();var x0=null,dx=0,pid=null;
+    st.addEventListener('pointerdown',function(e){if(e.button>0)return;x0=e.clientX;dx=0;pid=e.pointerId});
+    st.addEventListener('pointermove',function(e){if(x0===null||e.pointerId!==pid)return;dx=e.clientX-x0;if(Math.abs(dx)>6){if(!st.hasPointerCapture(pid))st.setPointerCapture(pid);var t=im[cur];t.classList.add('drag');t.style.transform='translateX('+dx+'px) rotate('+(dx/28)+'deg)'}});
+    function end(e){if(x0===null)return;var t=im[cur],rtl=html.dir==='rtl',fwd=rtl?dx>0:dx<0;x0=null;if(Math.abs(dx)>45){go(fwd?1:-1)}else{t.classList.remove('drag');t.style.transform=''}dx=0}
+    st.addEventListener('pointerup',end);st.addEventListener('pointercancel',function(){x0=null;dx=0;var t=im[cur];t.classList.remove('drag');t.style.transform=''});
+    var acc=0,wt=0;st.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var now=Date.now();if(now-wt<450)return;acc+=e.deltaX;if(Math.abs(acc)>30){var rtl=html.dir==='rtl';go((acc>0)!==rtl?1:-1);acc=0;wt=now}},{passive:false});
+    st.addEventListener('keydown',function(e){var rtl=html.dir==='rtl';if(e.key==='ArrowRight'){e.preventDefault();go(rtl?-1:1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(rtl?1:-1)}});
+  });
   var sw=st.querySelector('.steps'),sd=d.createElement('div');sd.className='sdots';sd.setAttribute('aria-hidden','true');
   sw.querySelectorAll('.step').forEach(function(s,i){var b=d.createElement('i');b.dataset.i=i;if(!i)b.className='on';b.addEventListener('click',function(){s.scrollIntoView({inline:'center',block:'nearest',behavior:rm?'auto':'smooth'})});sd.appendChild(b)});sw.after(sd);
   function carousel(){var c=sw.getBoundingClientRect(),mid=(c.left+c.right)/2,best=0,bd=1e9;sw.querySelectorAll('.step').forEach(function(s,i){var b=s.getBoundingClientRect(),dd=Math.abs((b.left+b.right)/2-mid);if(dd<bd){bd=dd;best=i}});setActive(best)}
@@ -457,11 +482,7 @@ html[lang=en] .role{letter-spacing:.22em;text-transform:uppercase;font-size:clam
   d.querySelectorAll('.cpy').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.copy;function done(){b.classList.add('ok');setTimeout(function(){b.classList.remove('ok')},1600)}
     function fb(){var t=d.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';d.body.appendChild(t);t.select();try{d.execCommand('copy')}catch(_){}d.body.removeChild(t);done()}
     try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,fb)}else fb()}catch(_){fb()}})});
-  var lb=d.getElementById('lb'),li=d.getElementById('lbImg');
   
-  var gal=null,gi=0;function show(){li.src=gal[gi];lb.classList.add('on')}
-  d.querySelectorAll('.dk').forEach(function(b){b.addEventListener('click',function(){gal=b.dataset.imgs.split(',');gi=0;show()})});
-  lb.addEventListener('click',function(){if(gal&&gi<gal.length-1){gi++;show()}else{lb.classList.remove('on');gal=null}});d.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
 })();
 </script>
 </body>
